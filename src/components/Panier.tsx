@@ -12,7 +12,9 @@ export function Panier({ lignes, onRetirer }: PanierProps) {
     <aside className="panier">
       <h2>Mon panier</h2>
       {lignes.length === 0 && <p>Votre panier est vide.</p>}
+      
       <ul>
+
         {lignes.map((ligne) => (
           <li key={ligne.produit.id}>
             {ligne.quantite} x {ligne.produit.nom} :{" "}
@@ -23,6 +25,7 @@ export function Panier({ lignes, onRetirer }: PanierProps) {
           </li>
         ))}
       </ul>
+
       <p className="total">
         Total : <strong>{formatPrix(calculerTotal(lignes))}</strong>
       </p>
