@@ -6,7 +6,6 @@ type CarteProduitProps = {
   produit: Produit;
   onAjouter: (produit: Produit) => void;
 };
-
 export function CarteProduit({ produit, onAjouter }: CarteProduitProps) {
   const epuise = produit.stock === 0;
 
@@ -25,6 +24,5 @@ export function CarteProduit({ produit, onAjouter }: CarteProduitProps) {
       </button>
     </article>
   );
-  
 }
 
