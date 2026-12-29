@@ -5,6 +5,7 @@ import { Panier } from "./components/Panier.tsx";
 import { catalogue } from "./catalogue.ts";
 import type { LignePanier, Produit } from "./types.ts";
 import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
+import { BarreFiltres } from "./components/BarreFiltres.tsx";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
@@ -26,6 +27,12 @@ const produitsAffiches = catalogue.filter((p) => {
 });
 <section>
   <div className="filtres">
+    <BarreFiltres
+  recherche={recherche}
+  categorie={categorie}
+  onRechercheChange={setRecherche}
+  onCategorieChange={setCategorie}
+/>
     <input
       type="search"
       placeholder="Rechercher un produit"
