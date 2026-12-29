@@ -32,3 +32,11 @@ export function nombreArticles(panier: LignePanier[]): number {
     0
   );
 }
+
+export function retirerDuPanier(
+  panier: LignePanier[],
+  idProduit: number
+): LignePanier[] {
+  return panier.filter((ligne) => ligne.produit.id !== idProduit);
+
+}
